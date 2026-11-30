@@ -4,7 +4,7 @@ PATH
     rubocop-yard (1.4.0)
       lint_roller
       rubocop (~> 1.72)
-      yard
+      yard (>= 0.9.44)
 
 GEM
   remote: https://rubygems.org/

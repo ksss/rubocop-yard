@@ -193,6 +193,28 @@ RSpec.describe RuboCop::Cop::YARD::CollectionStyle, :config do
       RUBY
     end
 
+    it 'drops the space between a removed name and its opener' do
+      expect_offense(<<~RUBY)
+        class Foo
+          # @param [Hash { Symbol => String }]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Hash { Symbol => String }` is using long style syntax
+          # @param [Array <String>]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^ `Array <String>` is using long style syntax
+          def foo
+          end
+        end
+      RUBY
+
+      expect_correction(<<~RUBY)
+        class Foo
+          # @param [{ Symbol => String }]
+          # @param [<String>]
+          def foo
+          end
+        end
+      RUBY
+    end
+
     it 'does not register an offense for short style' do
       expect_no_offenses(<<~RUBY)
         class Foo

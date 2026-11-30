@@ -78,6 +78,8 @@ module RuboCop
         end
 
         # yard names `<T>` and `Array<T>` alike, so only the source shows which is written.
+        # Each Array or Hash named in the source is also a node in yard's tree, so fewer
+        # named ones than nodes means at least one is written without its name.
         def wrong_style?(type, types_explainer)
           return type != restyle(type) if style == :short
 
@@ -107,7 +109,7 @@ module RuboCop
             if bare
               style == :long ? "#{IMPLIED_NAME.fetch(bare)}#{bare}" : text
             elsif name && opener && style == :short && IMPLIED_NAME[opener] == name
-              "#{match[:space]}#{opener}"
+              opener
             else
               text
             end

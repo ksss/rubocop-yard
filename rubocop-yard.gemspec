@@ -33,6 +33,6 @@ Gem::Specification.new do |spec|
 
   spec.add_runtime_dependency 'lint_roller'
   spec.add_runtime_dependency 'rubocop', "~> 1.72"
-  spec.add_runtime_dependency 'yard'
+  spec.add_runtime_dependency 'yard', '>= 0.9.44'
 end
 
