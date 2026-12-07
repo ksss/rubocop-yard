@@ -1,7 +1,11 @@
 ## [Unreleased]
 
-* `YARD/MeaninglessTag`: Allow `@param` on classes inheriting from `Struct.new`/`Data.define`
-* `YARD/StructParamTag`: Also check classes inheriting from `Struct.new`/`Data.define`
+## [1.5.0] - 2026-12-04
+
+* `YARD/MeaninglessTag`: Allow `@param` on classes inheriting from `Struct.new`/`Data.define` by @lekemula in https://github.com/ksss/rubocop-yard/pull/50
+* `YARD/StructParamTag`: Also check classes inheriting from `Struct.new`/`Data.define` by @lekemula in https://github.com/ksss/rubocop-yard/pull/50
+* Fix false offenses and lossy autocorrect with yard 0.9.46 type syntax by @apiology in https://github.com/ksss/rubocop-yard/pull/51
+  * rubocop-yard now requires yard >= 0.9.44
 
 ## [1.4.0] - 2026-11-14
 
